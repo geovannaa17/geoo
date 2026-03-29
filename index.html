@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>central anti-dia-ruim 🍦</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(#87ceeb, #ffe5b4);
+text-align: center;
+overflow: hidden;
+}
+
+.container {
+margin-top: 40px;
+padding: 15px;
+}
+
+h1 {
+font-size: 22px;
+}
+
+button {
+margin: 6px;
+padding: 14px;
+width: 85%;
+border: none;
+border-radius: 12px;
+font-size: 16px;
+cursor: pointer;
+background: #ffffff;
+}
+
+#mensagem {
+margin-top: 20px;
+font-size: 18px;
+min-height: 60px;
+padding: 10px;
+}
+
+/* ondas */
+.onda {
+position: absolute;
+bottom: 0;
+width: 200%;
+height: 120px;
+background: #00bfff;
+border-radius: 50%;
+animation: onda 6s infinite linear;
+}
+
+@keyframes onda {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* sorvete */
+.sorvete {
+position: absolute;
+font-size: 26px;
+animation: cair 2s linear forwards;
+}
+
+@keyframes cair {
+from { transform: translateY(-50px); }
+to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* botão fugitivo */
+#fugitivo {
+position: fixed;
+bottom: 120px;
+left: 50%;
+transform: translateX(-50%);
+background: #ff7a7a;
+color: white;
+width: auto;
+padding: 10px 15px;
+font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>central anti-dia-ruim da vitória 🍦🏖️</h1>
+
+<div id="mensagem">carregando coisas importantes pra você... ⏳</div>
+
+<button onclick="diagnostico()">📋 diagnóstico do dia</button>
+<button onclick="sorvete()">🍦 sorvete emergencial</button>
+<button onclick="praia()">🏖️ ir pra praia mentalmente</button>
+<button onclick="bronca()">⚠️ levar bronca</button>
+</div>
+
+<button id="fugitivo" onclick="fugir()">resolver minha vida</button>
+
+<div class="onda"></div>
+
+<script>
+// mensagem inicial automática
+setTimeout(() => {
+document.getElementById("mensagem").innerHTML =
+"oi Vitória, sistema detectou que você precisa pegar leve hoje 🤨";
+}, 1500);
+
+function diagnostico() {
+const msg = document.getElementById("mensagem");
+msg.innerHTML = "analisando o dia da Vitória... 🤔";
+
+setTimeout(() => {
+msg.innerHTML = "resultado: nível de cansaço alto + necessidade de doce";
+}, 1200);
+}
+
+function sorvete() {
+const msg = document.getElementById("mensagem");
+msg.innerHTML = "liberando sorvete de caramelo salgado 🍦";
+
+for (let i = 0; i < 12; i++) {
+const s = document.createElement("div");
+s.classList.add("sorvete");
+s.innerHTML = "🍦";
+s.style.left = Math.random() * window.innerWidth + "px";
+document.body.appendChild(s);
+
+setTimeout(() => s.remove(), 2000);
+}
+}
+
+function praia() {
+const msg = document.getElementById("mensagem");
+msg.innerHTML = "Vitória, fechando tudo e indo pra praia 🌊";
+
+setTimeout(() => {
+msg.innerHTML = "vento leve, barulho do mar e zero cobranças por 5 minutos";
+}, 1200);
+}
+
+function bronca() {
+const msg = document.getElementById("mensagem");
+msg.innerHTML = "Vitória.";
+
+setTimeout(() => {
+msg.innerHTML = "para de se cobrar tanto 😡";
+}, 1000);
+}
+
+function fugir() {
+const botao = document.getElementById("fugitivo");
+
+const x = Math.random() * (window.innerWidth - 150);
+const y = Math.random() * (window.innerHeight - 150);
+
+botao.style.left = x + "px";
+botao.style.top = y + "px";
+}
+
+// extra: se clicar várias vezes no botão fugitivo
+let cliques = 0;
+document.getElementById("fugitivo").addEventListener("click", () => {
+cliques++;
+
+if (cliques === 5) {
+document.getElementById("mensagem").innerHTML =
+"Vitória 😭 isso aqui não vai resolver tudo não, mas ajuda um pouquinho vai";
+}
+});
+</script>
+
+</body>
+</html>
